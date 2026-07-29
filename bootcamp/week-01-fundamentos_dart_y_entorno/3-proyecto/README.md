@@ -10,7 +10,12 @@ Integrar todo lo aprendido esta semana — null safety, colecciones, funciones, 
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
+**Dominio**: Mercado Campesino
+
+Este proyecto modela los vendedores (`Vendor`) de un mercado campesino, un
+espacio donde productores locales venden directamente sus productos
+(verduras, frutas, lácteos, panadería, etc.). Cada vendedor tiene una
+categoría de producto que ofrece y un estado de actividad (activo/inactivo).
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.
