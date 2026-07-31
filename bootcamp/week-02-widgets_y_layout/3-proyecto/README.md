@@ -10,7 +10,12 @@ en una sola pantalla funcional.
 
 ## 📋 Tu Dominio Asignado
 
-**Dominio**: [El instructor te asignará tu dominio único al inicio del bootcamp]
+**Dominio**: Mercado Campesino
+
+Esta pantalla lista los productos (`Product`) que se venden en un mercado
+campesino: verduras, lácteos, frutas y panadería, cada uno con su precio
+y cantidad disponible en stock. Incluye un buscador que filtra los
+productos por nombre en tiempo real.
 
 > 📌 Recuerda: tu implementación debe ser coherente con tu dominio.
 > No copies implementaciones de otros aprendices.

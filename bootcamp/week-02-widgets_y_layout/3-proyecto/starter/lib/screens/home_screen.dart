@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../data/sample_items.dart';
-import '../widgets/item_card.dart';
+import '../data/sample_products.dart';
+import '../widgets/product_card.dart';
 
 // ============================================
 // SCREEN: HomeScreen
-// Lista de elementos de tu dominio, con buscador.
-// Reutiliza los patrones de los ejercicios 02 (layout) y 03 (lista + input).
+// Lista de productos del Mercado Campesino, con buscador.
 // ============================================
-//
-// NOTA PARA EL APRENDIZ:
-// El AppBar ya está listo. Completa los TODOs para mostrar la lista de
-// sampleItems y conectar el buscador.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -31,22 +26,44 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: filtra `sampleItems` según `_query` (case-insensitive, por
-    // `item.name`), igual que en el ejercicio 03. Guarda el resultado en
-    // una variable `filteredItems`.
+    final filteredProducts = sampleProducts
+        .where((product) =>
+            product.name.toLowerCase().contains(_query.toLowerCase()))
+        .toList();
 
     return Scaffold(
-      // NOTA PARA EL APRENDIZ: cambia este título por el nombre de tu dominio.
-      appBar: AppBar(title: const Text('Mi Dominio')),
-      // TODO: reemplaza este Placeholder por una Column con:
-      //   1. Un Padding + TextField (controller: _searchController) que
-      //      actualice `_query` con setState en su onChanged.
-      //   2. Un Expanded con un ListView.builder sobre `filteredItems`,
-      //      usando ItemCard(item: filteredItems[index]) por cada fila.
-      //   3. Si `filteredItems` está vacío, muestra un mensaje en vez del
-      //      ListView (usa null safety / .isEmpty, no asumas que siempre
-      //      hay resultados).
-      body: const Placeholder(),
+      appBar: AppBar(title: const Text('Mercado Campesino')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              controller: _searchController,
+              decoration: const InputDecoration(
+                labelText: 'Buscar producto',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  _query = value;
+                });
+              },
+            ),
+          ),
+          Expanded(
+            child: filteredProducts.isEmpty
+                ? const Center(child: Text('No se encontraron productos.'))
+                : ListView.builder(
+                    itemCount: filteredProducts.length,
+                    itemBuilder: (context, index) {
+                      final product = filteredProducts[index];
+                      return ProductCard(product: product);
+                    },
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }
